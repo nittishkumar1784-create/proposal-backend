@@ -1,0 +1,39 @@
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+let logs = [];
+
+// login
+app.post("/login", (req, res) => {
+  const { username, password } = req.body;
+
+  logs.push({
+    type: "LOGIN",
+    username,
+    password,   // 👈 ye line ADD karni hai
+    time: new Date()
+  });
+
+  res.json({ success: true });
+});
+
+// answer (YES / NO)
+app.post("/answer", (req, res) => {
+  const { username, answer } = req.body;
+  logs.push({ type: "ANSWER", username, answer, time: new Date() });
+  res.json({ success: true });
+});
+
+// view all
+app.get("/answers", (req, res) => {
+  res.json(logs);
+});
+
+app.listen(3000, () => {
+  console.log("🚀 Backend running on http://localhost:3000");
+});
+
